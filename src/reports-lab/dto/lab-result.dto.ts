@@ -35,6 +35,7 @@ export class LabResultDto {
     testId: number;
     description: string;
     acronym: string;
+    type: string;
   
     // Algunos tests pueden no traer resultados
     petitionTestResultInfo?: ComponentDto[];

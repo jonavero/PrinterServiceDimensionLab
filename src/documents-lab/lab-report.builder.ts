@@ -2,6 +2,8 @@ import { StyleDictionary } from "pdfmake/interfaces";
 import { LabResultResponseDto } from 'src/reports-lab/dto/lab-result.dto';
 import { DateFormatter } from 'src/helpers';
 import { headerResulSection } from "src/documents-lab/sections/header-lab.section"  ;
+import { footerResulSection } from "src/documents-lab/sections/footer-lab.section"  ;
+
 
 const styles: StyleDictionary = {
     orderBar: {
@@ -46,7 +48,7 @@ export class LabReportBuilder {
       pageMargins: [40, 100, 40, 40],
 
       header: headerResulSection(),
-      footer:  headerResulSection(),
+      footer:  footerResulSection,
 
       content: [
             this.buildHeader(),
@@ -176,19 +178,40 @@ export class LabReportBuilder {
               style: 'sectionTitle',
               fillColor: '#0f9d58',
               margin: [0, 4, 0, 4]
-            }
+            },
+         
           ]]
         },
+        
         layout: 'noBorders',
         margin: [0, 10, 0, 5]
       });
 
-      for (const test of dept.petitionTestInfo) {
+      sections.push({
+        table: {
+          headerRows: 1,
+            widths: ['*', 'auto', 'auto', 'auto'],
+            body: [
+                [
+                    { text: 'EXAMEN', style: 'tableHeader' },
+                    { text: 'RESULTADO', style: 'tableHeader' },
+                    { text: 'UNIDAD', style: 'tableHeader' },
+                    { text: 'RANGO DE REFERENCIA', style: 'tableHeader' }
+                ]
+            ]
+            
+        },
+        layout: 'noBorders',
+        margin: [0, 10, 0, 5]
+    });
 
+      for (const test of dept.petitionTestInfo) {
+        if (test.type =='C'){
         sections.push({
           text: test.description,
           style: 'testTitle'
         });
+      }
 
         if (test.petitionTestResultInfo?.length) {
           sections.push(this.buildTable(test.petitionTestResultInfo));
@@ -205,18 +228,13 @@ export class LabReportBuilder {
 
     return {
       table: {
-        headerRows: 1,
-        widths: ['*', 'auto', 'auto', 'auto'],
+    
+        widths: [320, 45, 55, 55],
         body: [
-          [
-            { text: 'EXAMEN', style: 'tableHeader' },
-            { text: 'RESULTADO', style: 'tableHeader' },
-            { text: 'UNIDAD', style: 'tableHeader' },
-            { text: 'RANGO DE REFERENCIA', style: 'tableHeader' }
-          ],
+      
 
           ...results.map(r => ([
-            { text: r.descriptionComponent, fontSize: 9 },
+            { text: r.descriptionComponent, fontSize: 9,margin: [5, 0, 0, 0] },
 
             {
               text: r.alarmId === 2 ?  r.resultsValue + ' ↓' : r.resultsValue && r.alarmId === 4 ?  r.resultsValue + ' ↑' : r.resultsValue  ,

@@ -26,13 +26,15 @@ export const headerResulSection = (): Content => {
                     { text: 'RNC: 999999999', alignment: 'center', fontSize: 8, font: 'Roboto' },
                 ]
             },
+
+            /*
             {
                 width:50,
                 image: logoLab,
                 fit: [50, 50],
                 marginTop: 20,
                 marginRight: 200,
-            }
+            }*/
 
         ],
 
