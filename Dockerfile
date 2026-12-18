@@ -58,6 +58,9 @@ COPY --from=builder --chown=node:node /app/prisma ./prisma
 COPY --from=builder --chown=node:node /app/fonts ./fonts
 COPY --from=builder --chown=node:node /app/queries ./queries
 
+# Images, logos and static assets
+COPY --from=builder --chown=node:node /app/src/assets ./src/assets
+
 # Run as non-root user
 USER node
 
