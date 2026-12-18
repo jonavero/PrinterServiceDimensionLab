@@ -2,7 +2,7 @@
 
 import { Content } from "pdfmake/interfaces";
 
-const logoCap: string = 'src/assets/cap-logo.jpg'; // Replace with actual base64 string
+const logoCap: string = ''; // Replace with actual base64 string --- src/assets/cap-logo.jpg
 const logoLab: string = 'src/assets/Lablogo.png'; // Replace with actual base64 string
 
 export const headerResulSection = (): Content => {
