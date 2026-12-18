@@ -1,0 +1,47 @@
+
+# Dependencies
+node_modules
+**/node_modules
+
+# Build output
+dist
+coverage
+
+# Git
+.git
+.github
+.gitignore
+
+# Environment variables
+.env
+.env.*
+!.env.template
+
+# Logs
+*.log
+logs
+npm-debug.log*
+
+# Testing
+test
+**/*.spec.ts
+**/*.e2e-spec.ts
+
+# IDE
+.vscode
+.idea
+
+# Operating system
+.DS_Store
+Thumbs.db
+
+# Docker Compose
+docker-compose.yml
+docker-compose.override.yml
+
+# Temporary files
+tmp
+temp
+
+# Documentation
+README.md
